@@ -1,14 +1,13 @@
 #Actionableitems , decision , questions 
 
-from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough, RunnableLambda
-import os 
+from core.llm import get_llm as create_llm
 
 
 def get_llm():
-    return ChatGroq(model="groq/compound", groq_api_key=os.getenv("GROQ_API_KEY"), temperature=0.2)
+    return create_llm(temperature=0.2)
 
 
 

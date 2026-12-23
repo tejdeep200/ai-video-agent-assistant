@@ -1,13 +1,22 @@
 import streamlit as st
 import time
+import os
 from dotenv import load_dotenv
+
+load_dotenv()
+
+# Streamlit Cloud exposes secrets through st.secrets rather than .env.
+if not os.getenv("GROQ_API_KEY"):
+    try:
+        if st.secrets.get("GROQ_API_KEY"):
+            os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+    except (FileNotFoundError, KeyError, AttributeError):
+        pass
 from utils.audio_processor import process_input
 from core.transcriber import transcribe_all
 from core.summarizer import summarize, generate_title
 from core.extractor import extract_action_items, extract_key_decisions, extract_questions
 from core.rag_engine import build_rag_chain, ask_question
-
-load_dotenv()
 
 # ─── Page Config ────────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -424,7 +433,16 @@ if run_btn:
             for k in ["audio","transcript","title","summary","extract","rag"]:
                 if st.session_state.pipeline_steps.get(k) == "active":
                     st.session_state.pipeline_steps[k] = "pending"
-            progress_placeholder.error(f"❌ Error: {e}")
+            error_text = str(e)
+            if "401" in error_text or "invalid_api_key" in error_text.lower() or "invalid api key" in error_text.lower():
+                progress_placeholder.error(
+                    "Groq rejected the API key. Update GROQ_API_KEY in your local .env "
+                    "or Streamlit Cloud → Settings → Secrets, then restart the app."
+                )
+            elif "GROQ_API_KEY is not configured" in error_text:
+                progress_placeholder.error(error_text)
+            else:
+                progress_placeholder.error(f"❌ Error: {e}")
 
 # ── Results ──────────────────────────────────────────────────────────────────────
 if st.session_state.result:

@@ -1,6 +1,3 @@
-import os
-
-from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough, RunnableLambda
@@ -10,14 +7,7 @@ from core.vector_store import (
     load_vector_store,
     get_retriever,
 )
-
-
-def get_llm():
-    return ChatGroq(
-        model="groq/compound",
-        groq_api_key=os.getenv("GROQ_API_KEY"),
-        temperature=0.3,
-    )
+from core.llm import get_llm
 
 
 def format_docs(docs):

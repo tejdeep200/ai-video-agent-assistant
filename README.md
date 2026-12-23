@@ -21,3 +21,13 @@ AI-powered video meeting assistant built with Python, Streamlit, LangChain, and 
 ## Environment
 
 Create a local `.env` file with your API keys and settings. Do not commit secrets.
+
+Required for summaries, extraction, and chat:
+
+```dotenv
+GROQ_API_KEY=gsk_...
+```
+
+For Streamlit Cloud, add the same value under **Settings → Secrets** instead of
+committing a `.env` file. If the app shows `invalid_api_key`, revoke the old
+Groq key, create a new one, update the secret, and restart/redeploy the app.
