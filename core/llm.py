@@ -22,7 +22,7 @@ def get_groq_api_key() -> str:
 
 def get_llm(*, temperature: float = 0.3) -> ChatGroq:
     return ChatGroq(
-        model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
         groq_api_key=get_groq_api_key(),
         temperature=temperature,
     )
